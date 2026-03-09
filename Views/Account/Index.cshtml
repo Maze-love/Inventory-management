@@ -1,0 +1,56 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model IEnumerable<User>;
+
+@{
+    ViewData["Title"]= "View Users";
+    Layout= "_Manager";
+}
+
+    @if (TempData["success"]!=null){
+    <div class="alert alert-success alert-dismissible">
+                <strong>@TempData["success"]</strong>
+                <button class="btn-close" data-bs-dismiss="alert" 
+                aria-label="close"></button>
+    </div>
+    
+}
+
+<h1>Users Account</h1>
+<table class="table table-stripped " style="width: 70%;">
+    <thead>
+        <tr>
+            <th>Users Id</th>
+            <th>userName</th>
+            <th>Email</th>
+            <th>password</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var obj in Model)
+        {
+         <tr>
+            <td width="50%">    
+                @obj.UserId  
+            </td>
+            <td width="20%">
+                @obj.UserName
+            </td>
+            <td width="20%">
+               @obj.Email
+            </td>
+          
+            <td >
+                <div class="w-75 btn-group" role="group">
+                    <a class= "btn btn-success mx-1"asp-controller="Account" asp-action="Details" asp-route-id="@obj.UserId">Details</a> 
+                    <a class= "btn btn-danger" asp-controller="Account" asp-action="Delete" asp-route-id="@obj.UserId">Delete</a>
+                </div>
+            </td>
+         </tr>       
+        }
+    </tbody>
+    <a class="btn btn-primary" asp-controller="Account" asp-action="Create">+Add New User</a>
+</table>
+

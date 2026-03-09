@@ -1,0 +1,35 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model Category;
+@{
+    ViewData["Title"]= "Edit cats";
+}
+
+<h3>Edit category</h3>
+<div class="container col-6">
+    <form  method="post" asp-action="EditCategory">
+        <div class=" p-3 mt-2">
+            <div class="row pb-2">
+                
+            </div>
+            <div class="mb-3">
+              <div asp-validation-summary="All"></div>
+                <label asp-for="CategoryName"></label>
+                <input asp-for="CategoryName" type="text" class="form-control">
+                <span asp-validation-for="CategoryName" class="text-danger"></span>
+            </div>
+            <input type="hidden" asp-for="CategoryId">
+            
+            <button type="submit" class="btn btn-primary" value="EditCategory">Update</button>
+            <a asp-controller="ProductManager" asp-action="Index2" class="btn btn-secondary">Back</a>
+        </div>
+    </form>
+    @section Scripts{
+        @{
+     <partial name="_ValidationScriptsPartial"/>
+
+    }
+    }
+  
+</div>

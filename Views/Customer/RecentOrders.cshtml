@@ -1,0 +1,51 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model IEnumerable<Order>;
+@{
+    ViewData["Title"]= "Recent Orders";
+    Layout = "_Manager";
+}
+
+
+<div class="container w-50">
+    <h2>Your Orders</h2>
+    <table class="table table-stripped">
+    <thead>
+        <tr>
+            <th>User</th>
+            <th>Product Type</th>
+            <th>Amount</th>
+            <th>Order Date</th>
+            <th width="5%">Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in @Model)
+        {
+            <tr>
+                <td>@item.User.UserName</td>
+                <td>@item.Product.Name</td>
+                <td>@item.ProductAmount</td>
+                <td>@item.OrderDate</td>
+                <td ><p class="@item.Status status">@item.Status</p></td>
+                <td><a class="btn btn-danger cancel" asp-controller="Customer" asp-action="Cancel" asp-route-id="@item.OrderId">Cancel</a></td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+</div>
+<script>
+    var stat = document.querySelector(".status");
+    var cancel= document.querySelector(".cancel")
+    if (stat.textContent == "Accepted") {
+        cancel.style.display = "none";
+    }
+    else {
+        cancel.style.display = "block";
+       
+    }
+    console.log("hello world!!");
+</script>

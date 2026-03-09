@@ -1,0 +1,44 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model Order
+@{
+    ViewData["Title"] = "Edit Order";
+}
+
+<div class="container w-50">
+    <h2>Edit Order</h2>
+<form asp-action="Edit" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="OrderId" />
+    <input type="hidden" asp-for="UserId" />
+    <input type="hidden" asp-for="ProductId" />
+
+    <input type="hidden" asp-for="ProductAmount" />
+    <input type="hidden" asp-for="OrderDate" />
+   
+
+
+    <div class="form-group my-2">
+        <div asp-validation-summary="All"></div>
+        <label asp-for="Status" class="control-label"></label>
+        <select asp-for="Status" class="form-control">
+            @foreach (OrderStatus status in Enum.GetValues(typeof(OrderStatus)))
+            {
+                <option value="@status">@status</option>
+            }
+        </select>
+        <span asp-validation-for="Status" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <input type="submit" value="Save" class="btn btn-primary" />
+    </div>
+</form>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+</div>
+
+

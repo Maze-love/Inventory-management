@@ -1,0 +1,70 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model IEnumerable<Product>
+@{
+   
+    ViewData["Title"]= "Prduct's page";
+    Layout= "_Manager";
+}
+
+<div class="container">
+<h1>Products page</h1>
+<table class="table table-stripped " style="width: 70%;">
+    <thead>
+        <tr>
+            <th>ProductId</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var obj in Model)
+        {
+         <tr>
+            <td width="50%">
+                @obj.ProductId
+        
+            </td>
+            <td width="20%">
+                @obj.Name 
+            </td>
+            <td width="20%">
+                @obj.Price 
+            </td>
+            <td width="20%">
+                @obj.Category.CategoryName
+            </td>
+            <td width="20%">
+                @obj.Amount
+            </td>
+            <td >
+                <div class="w-75 btn-group" role="group">
+                    <a class= "btn btn-success mx-1"asp-controller="ProductManager" asp-action="EditProduct" asp-route-id="@obj.ProductId">Edit</a> 
+                    <a class= "btn btn-danger" asp-controller="ProductManager" asp-action="DeleteProduct" asp-route-id="@obj.ProductId">Delete</a>
+                </div>
+            </td>
+         </tr>       
+        }
+    </tbody>
+    <a class="btn btn-primary" asp-controller="ProductManager" asp-action="AddProduct"><span class="fa-solid fa-plus mx-1"></span>Add New Product</a>
+</table>
+</div>
+<script>
+    const rows = document.querySelectorAll("tbody tr");
+
+    document.addEventListener("DOMContentLoaded", () => {
+        for (let i = 0; i < rows.length; i++) {
+            const row = rows[i];
+            const amountCell = row.cells[4];
+            const amount = parseInt(amountCell.textContent);
+            if (amount < 5) {
+                row.style.borderLeft = "5px solid red";
+            }
+        }
+
+    });
+</script>
